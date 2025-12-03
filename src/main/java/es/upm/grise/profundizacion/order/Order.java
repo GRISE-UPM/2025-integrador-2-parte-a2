@@ -11,14 +11,28 @@ public class Order {
 	 * Constructor
 	 */
     public Order() {
-        
+        this.items = new ArrayList<>();
     }
 
 	/*
 	 * Method to code / test
 	 */
-    public void addItem(Item item) {
-
+    public void addItem(Item item) throws IncorrectItemException {
+		if(item.getPrice()<0){
+			throw new IncorrectItemException("El precio es incorrecto");
+		}
+		if(item.getQuantity()<=0){
+			throw new IncorrectItemException("La cantidad es incorrecta");
+		}
+		for(Item i : items){
+			if(i.getProduct().getId() == item.getProduct().getId()){
+				if(i.getPrice() == item.getPrice()){
+					i.setQuantity(i.getQuantity() + item.getQuantity());
+					return;
+				}
+			}
+		}
+		items.add(item);
     }
     
 	/*
